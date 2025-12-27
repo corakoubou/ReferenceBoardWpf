@@ -48,14 +48,11 @@ namespace ReferenceBoardWpf.ViewModels
             it.PngBytes = bytes; // 簡易：元バイトをそのまま保持
             it.Bitmap = bmp;
 
-            // サイズ初期化（大きすぎたら縮める）
-            var maxW = 520.0;
-            var maxH = 420.0;
-            var w = bmp.PixelWidth;
-            var h = bmp.PixelHeight;
-            var r = Math.Min(Math.Min(maxW / w, maxH / h), 1.0);
-            it.W = Math.Max(140, Math.Round(w * r));
-            it.H = Math.Max(120, Math.Round(h * r));
+            // サイズ初期化（原寸を維持しつつ最低サイズを確保）
+            var w = (double)bmp.PixelWidth;
+            var h = (double)bmp.PixelHeight;
+            it.W = Math.Max(140, w);
+            it.H = Math.Max(120, h);
 
             return it;
         }
